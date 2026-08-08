@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ink-950 text-white font-sans antialiased;
+    overscroll-behavior-y: none;
+  }
+
+  ::selection {
+    background: rgba(212, 169, 46, 0.3);
+    color: #fff;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0c0e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2e3942;
+    border-radius: 6px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #d4a92e;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .container-px {
+    @apply px-5 sm:px-8 lg:px-12;
+  }
+
+  .section-pad {
+    @apply py-20 sm:py-28 lg:py-36;
+  }
+
+  .gold-text {
+    @apply text-gold-400;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm bg-gold-500 px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-widest2 text-ink-950 transition-all duration-300 hover:bg-gold-400 hover:shadow-glow active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border border-steel-500/40 bg-white/[0.02] px-7 py-3.5 font-display text-sm font-semibold uppercase tracking-widest2 text-white transition-all duration-300 hover:border-gold-500 hover:text-gold-400 active:scale-[0.98];
+  }
+
+  .glass {
+    @apply bg-white/[0.03] backdrop-blur-xl border border-white/10;
+  }
+
+  .input-field {
+    @apply w-full rounded-sm border border-steel-500/30 bg-ink-900/70 px-4 py-3 text-sm text-white placeholder:text-steel-400 outline-none transition-colors focus:border-gold-500;
+  }
+
+  .card-dark {
+    @apply rounded-md border border-white/10 bg-ink-850;
+  }
+
+  .section-label {
+    @apply mb-3 inline-flex items-center gap-2 font-display text-xs font-semibold uppercase tracking-widest2 text-gold-400;
+  }
+
+  .section-title {
+    @apply font-display text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl tracking-tight;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
